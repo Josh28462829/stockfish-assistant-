@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f3e9" />
+    <meta name="description" content="Private, on-device chess position recognition and Stockfish analysis." />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <title>Stockfish Assistant</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">♞</div>
+          <div><strong>Stockfish Assistant</strong><span>Your private chess workspace</span></div>
+        </div>
+        <nav class="tabs" aria-label="Main navigation">
+          <button class="tab active" data-tab="home">Home</button>
+          <button class="tab" data-tab="settings">Settings</button>
+        </nav>
+      </header>
+
+      <main>
+        <section id="home-panel" class="panel active">
+          <div class="intro">
+            <div><p class="eyebrow">CHESS ANALYSIS</p><h1>See the position<br><em>more clearly.</em></h1>
+              <p class="sub">Import a screenshot, analyse with Stockfish, then explore the moves yourself.</p>
+            </div>
+            <div class="hero-knight" aria-hidden="true">♞</div>
+          </div>
+
+          <div class="workspace">
+            <section class="card board-card">
+              <div class="card-heading">
+                <div><p class="eyebrow">YOUR POSITION</p><h2>Analysis board</h2></div>
+                <span id="turn-pill" class="pill">White to move</span>
+              </div>
+              <div id="board" class="chessboard" role="grid" aria-label="Interactive chessboard"></div>
+              <div class="board-actions">
+                <button id="flip-board" class="soft-button">↻ Flip board</button>
+                <button id="reset-board" class="soft-button">Reset position</button>
+                <button id="undo-move" class="soft-button">Undo</button>
+              </div>
+              <div class="move-status" id="move-status">Select a piece, then select its destination.</div>
+              <div class="move-history-wrap">
+                <div class="mini-heading">MOVE HISTORY</div>
+                <div id="move-history" class="move-history">No moves yet</div>
+              </div>
+            </section>
+
+            <div class="side-column">
+              <section class="card import-card">
+                <div class="card-heading"><div><p class="eyebrow">POSITION IMPORT</p><h2>From screenshot</h2></div><span class="icon-bubble">↥</span></div>
+                <p class="muted">Choose a chess screenshot. Recognition runs on your device; the image is not uploaded.</p>
+                <label class="upload-zone" for="screenshot-input">
+                  <span class="upload-icon">＋</span><strong>Choose screenshot</strong><span>PNG, JPG or WebP</span>
+                </label>
+                <input id="screenshot-input" type="file" accept="image/*" hidden />
+                <div id="scan-status" class="scan-status" aria-live="polite">The scanner checks the board and highlights uncertain results.</div>
+                <div id="scan-review" class="scan-review hidden">
+                  <div class="review-title">Recognition result</div>
+                  <p id="scan-confidence" class="muted"></p>
+                  <label class="field-label" for="scan-turn">Side to move</label>
+                  <select id="scan-turn" class="select"><option value="w">White</option><option value="b">Black</option></select>
+                  <p class="tiny-note">A screenshot cannot reliably reveal castling rights, en-passant or move counters. This import uses conservative defaults. Review the board before continuing.</p>
+                  <button id="apply-scan" class="primary-button full">Use recognised position</button>
+                </div>
+              </section>
+
+              <section class="card engine-card">
+                <div class="card-heading"><div><p class="eyebrow">LOCAL ENGINE</p><h2>Stockfish analysis</h2></div><span id="engine-state" class="engine-state">Not started</span></div>
+                <div class="engine-controls">
+                  <label class="field-label" for="strength">Analysis strength</label>
+                  <select id="strength" class="select">
+                    <option value="10">Quick · depth 10</option>
+                    <option value="14" selected>Balanced · depth 14</option>
+                    <option value="18">Deep · depth 18</option>
+                  </select>
+                </div>
+                <button id="analyse" class="primary-button full">Analyse position</button>
+                <button id="stop-analysis" class="soft-button full" disabled>Stop analysis</button>
+                <div id="analysis-results" class="analysis-results">
+                  <div class="empty-analysis">Run an analysis to see the evaluation and candidate moves.</div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <section class="card fen-card">
+            <div class="card-heading"><div><p class="eyebrow">ADVANCED</p><h2>Position notation</h2></div></div>
+            <div class="fen-row"><input id="fen-input" class="text-input" spellcheck="false" aria-label="FEN position" placeholder="Paste a FEN position here" /><button id="load-fen" class="soft-button">Load FEN</button></div>
+            <p class="tiny-note">FEN is useful when you need to specify whose turn it is and preserve castling or en-passant information.</p>
+          </section>
+        </section>
+
+        <section id="settings-panel" class="panel">
+          <div class="settings-intro"><p class="eyebrow">PERSONALISE</p><h1>Make it yours.</h1><p class="sub">A calmer workspace, in the colours you like.</p></div>
+          <section class="card settings-card">
+            <h2>Colour themes</h2><p class="muted">Choose a complete colourway. Your choice is saved on this device.</p>
+            <div id="theme-grid" class="theme-grid">
+              <button class="theme-choice" data-theme="sage"><span class="swatches"><i></i><i></i><i></i></span><strong>Sage</strong></button>
+              <button class="theme-choice" data-theme="forest"><span class="swatches"><i></i><i></i><i></i></span><strong>Forest</strong></button>
+              <button class="theme-choice" data-theme="olive"><span class="swatches"><i></i><i></i><i></i></span><strong>Olive</strong></button>
+              <button class="theme-choice" data-theme="mint"><span class="swatches"><i></i><i></i><i></i></span><strong>Mint</strong></button>
+              <button class="theme-choice" data-theme="sky"><span class="swatches"><i></i><i></i><i></i></span><strong>Sky</strong></button>
+              <button class="theme-choice" data-theme="lavender"><span class="swatches"><i></i><i></i><i></i></span><strong>Lavender</strong></button>
+              <button class="theme-choice" data-theme="clay"><span class="swatches"><i></i><i></i><i></i></span><strong>Clay</strong></button>
+              <button class="theme-choice" data-theme="butter"><span class="swatches"><i></i><i></i><i></i></span><strong>Butter</strong></button>
+            </div>
+            <div class="custom-colour">
+              <label class="field-label" for="custom-accent">Custom button colour</label>
+              <div class="colour-row"><input id="custom-accent" type="color" value="#8ca88d" /><span>Choose your own accent colour</span><button id="reset-theme" class="soft-button">Reset</button></div>
+            </div>
+          </section>
+          <section class="card settings-card">
+            <h2>Privacy & performance</h2>
+            <div class="setting-line"><div><strong>On-device processing</strong><p class="muted">Screenshots and chess positions stay in your browser. Stockfish runs locally.</p></div><span class="pill">Enabled</span></div>
+            <div class="setting-line"><div><strong>Engine workload</strong><p class="muted">Deeper analysis takes longer and can use more battery or warm your iPhone.</p></div></div>
+            <button id="clear-settings" class="soft-button">Clear saved preferences</button>
+          </section>
+        </section>
+      </main>
+      <footer><span>Stockfish Assistant</span><span>Private by design · Analysis is advisory</span></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
