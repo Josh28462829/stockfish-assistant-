@@ -220,6 +220,10 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()
   document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===`${b.dataset.tab}-panel`));
 }));
 document.querySelectorAll(".theme-choice").forEach(b=>b.addEventListener("click",()=>setTheme(b.dataset.theme)));
+document.querySelectorAll(".piece-style-choice").forEach(b =>
+  b.addEventListener("click", () => setPieceStyle(b.dataset.pieceStyle))
+);
+setPieceStyle(loadSetting("sa-piece-style", "classic"));
 $("custom-accent").addEventListener("input",e=>setCustomAccent(e.target.value));
 $("reset-theme").addEventListener("click",()=>setTheme("sage"));
 $("clear-settings").addEventListener("click",()=>{localStorage.removeItem("sa-theme");localStorage.removeItem("sa-custom");setTheme("sage");});
