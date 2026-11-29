@@ -22,7 +22,8 @@ let currentMultiPV = new Map();
 let pendingScanFen = null;
 let scanOrientation = "white";
 let recognizer = null;
-
+let pieceStyle = loadSetting("sa-piece-style", "classic");
+let selectedAnalysisRank = 1;
 function saveSetting(key, value) { try { localStorage.setItem(key, value); } catch {} }
 function loadSetting(key, fallback) { try { return localStorage.getItem(key) || fallback; } catch { return fallback; } }
 function setTheme(name) {
