@@ -167,6 +167,19 @@ async function analyse() {
     $("analysis-results").textContent=e.message;setEngineState("Unavailable");
   }
 }
+function highlightRecommendedMove(move) {
+  document.querySelectorAll(".square").forEach(square => {
+    square.classList.remove("recommended-from", "recommended-to");
+  });
+
+  if (!move || move.length < 4) return;
+
+  const from = move.slice(0, 2);
+  const to = move.slice(2, 4);
+
+  document.querySelector(`[data-square="${from}"]`)?.classList.add("recommended-from");
+  document.querySelector(`[data-square="${to}"]`)?.classList.add("recommended-to");
+}
 function renderAnalysis() {
   const rows=[...currentMultiPV.entries()].sort((a,b)=>a[0]-b[0]);
   if(!rows.length)return;
