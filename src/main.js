@@ -59,10 +59,31 @@ function setPieceStyle(style) {
 }
 
 function applyPieceStyle(piece) {
-  const element = document.createElement("span");
-  element.className = `piece ${piece.color === "w" ? "white-piece" : "black-piece"} ${pieceStyle}-piece`;
-  element.textContent = PIECES[piece.color + piece.type];
-  return element;
+  const image = document.createElement("img");
+
+  const pieceSets = {
+    classic: "cburnett",
+    chessnut: "chessnut",
+    celtic: "celtic",
+    fantasy: "fantasy"
+  };
+
+  const set = pieceSets[pieceStyle] || "cburnett";
+  const code = piece.color + piece.type.toUpperCase();
+
+  image.className = "piece-image";
+  image.alt = piece.color === "w" ? "White piece" : "Black piece";
+  image.draggable = false;
+  image.src = `https://raw.githubusercontent.com/lichess-org/lila/master/public/piece/${set}/${code}.svg`;
+
+  image.onerror = () => {
+    const fallback = document.createElement("span");
+    fallback.className = "piece";
+    fallback.textContent = PIECES[piece.color + piece.type];
+    image.replaceWith(fallback);
+  };
+
+  return image;
 }
 function squareName(file, rank) { return "abcdefgh"[file] + rank; }
 function renderBoard() {
