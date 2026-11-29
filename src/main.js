@@ -47,6 +47,23 @@ function setCustomAccent(hex) {
   saveSetting("sa-custom", hex); saveSetting("sa-theme", "");
   document.querySelectorAll(".theme-choice").forEach(b=>b.classList.remove("selected"));
 }
+function setPieceStyle(style) {
+  pieceStyle = style;
+  saveSetting("sa-piece-style", style);
+
+  document.querySelectorAll(".piece-style-choice").forEach(button => {
+    button.classList.toggle("selected", button.dataset.pieceStyle === style);
+  });
+
+  renderBoard();
+}
+
+function applyPieceStyle(piece) {
+  const element = document.createElement("span");
+  element.className = `piece ${piece.color === "w" ? "white-piece" : "black-piece"} ${pieceStyle}-piece`;
+  element.textContent = PIECES[piece.color + piece.type];
+  return element;
+}
 function squareName(file, rank) { return "abcdefgh"[file] + rank; }
 function renderBoard() {
   const board = $("board"); board.innerHTML = "";
