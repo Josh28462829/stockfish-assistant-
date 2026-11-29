@@ -78,9 +78,8 @@ function renderBoard() {
     if (selected===square) cell.classList.add("selected-square");
     if (legalTargets.includes(square)) cell.classList.add("legal-target");
     if (piece) {
-      const span=document.createElement("span"); span.className=`piece ${piece.color==="w"?"white-piece":"black-piece"}`;
-      span.textContent=PIECES[piece.color+piece.type]; cell.append(span);
-    }
+  cell.append(applyPieceStyle(piece));
+}
     if ((flipped ? rank===1 : rank===8)) { const c=document.createElement("small"); c.className="coord file-coord"; c.textContent="abcdefgh"[file]; cell.append(c); }
     if ((flipped ? file===7 : file===0)) { const c=document.createElement("small"); c.className="coord rank-coord"; c.textContent=rank; cell.append(c); }
     cell.addEventListener("click",()=>onSquare(square)); board.append(cell);
