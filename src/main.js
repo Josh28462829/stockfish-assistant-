@@ -195,6 +195,31 @@ function renderAnalysis() {
   }).join("");
   const best=rows[0][1];
   if(best){const move=best.pv.split(" ")[0]; $("analysis-results").insertAdjacentHTML("afterbegin",`<div class="best-banner"><span>BEST MOVE</span><strong>${escapeHTML(move)}</strong></div>`);}
+  $("analysis-results").querySelectorAll(".candidate").forEach(card => {
+  card.addEventListener("click", () => {
+    selectedAnalysisRank = Number(card.dataset.rank);
+
+    $("analysis-results").querySelectorAll(".candidate").forEach(item => {
+      item.classList.toggle(
+        "selected-candidate",
+        Number(item.dataset.rank) === selectedAnalysisRank
+      );
+    });
+
+    highlightRecommendedMove(card.dataset.move);
+  });
+});
+
+const selectedCard = $("analysis-results").querySelector(
+  `.candidate[data-rank="${selectedAnalysisRank}"]`
+);
+
+if (selectedCard) {
+  highlightRecommendedMove(selectedCard.dataset.move);
+} else {
+  selectedAnalysisRank = 1;
+  highlightRecommendedMove(rows[0][1].pv.split(" ")[0]);
+}
 }
 async function scanScreenshot(file) {
   $("scan-status").textContent="Loading recognition model…";
