@@ -209,7 +209,7 @@ function renderAnalysis() {
     const evalText=v.mate!==null?`M${v.mate}`:`${((v.cp||0)/100*(whitePerspective?1:-1)).toFixed(2)}`;
     const first=v.pv.split(" ")[0];
     let san=first;
-    try { const temp=new Chess(game.fen()); const m=temp.move({from:first.slice(0,2),to:first.slice(2,4),promotion:first[4]||"q"}); if(m) san=m.san; } catch {}
+    try { const temp=new Chess(game.fen()); const m=temp.move({from:first.slice(0,2),to:first.slice(2,4),promotion:first[4]||"q"}); if(m) san=m.san; } 
     const label=rank===1?"Engine's top choice":rank===2?"Alternative":"Risky Move";
     const brave=rank>1 && (v.mate===null && Math.abs(v.cp||0)<90);
    return `<div class="candidate ${rank===1?"best-candidate":""} ${selectedAnalysisRank===rank?"selected-candidate":""}" data-rank="${rank}" data-move="${escapeHTML(first)}" role="button" tabindex="0"><div class="candidate-top"><strong>${rank}. ${escapeHTML(san)}</strong><span class="eval">${escapeHTML(evalText)}</span></div><div class="candidate-label">${label}${brave?" · close alternative":""} · depth ${v.depth}</div><div class="pv">${escapeHTML(v.pv)}</div></div>`;
